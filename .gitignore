@@ -11,3 +11,4 @@ test-results/
 secrets/
 otp-local-backup-*.json
 *.pem
+*.zip.sha256
