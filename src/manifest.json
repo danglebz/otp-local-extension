@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "OTP Local",
+  "short_name": "OTP Local",
+  "version": "0.0.0",
+  "description": "Offline 2FA (TOTP) code generator. Secrets never leave this computer. Copy or fill codes into the page in one click.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlT0laNIwpf4OXcdWeNZEh0SVkTQlCmrqokcwIuQ/9DL4sh9KcAkscQzEz+RYrhMiMdOnmSu1+0+TYdJNGXAkdcPM1eVvR0L1TMUC6m9KIzm+WsVPUnQVRJK/jIM24WU3d7Hn9JHqWM+R07JvST0Q/ShrU9B+SUxrCdMvzT+uXRQplx5UvqJ878frCVMI8AK6YBcTwYFthMIeWTsGNtskYB+twZomVabw0810S0sO6P7nKoiacqXNlNlZcibtgNlZxbnNSkT3ofaIe7zZXqFkolmQxMriakU7yKo61zEF2mirqbBCulTg5LUbdQaIOEhn+3DAStEnFy3DNzIFV7oB2QIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "OTP Local",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "activeTab", "scripting", "alarms", "idle", "clipboardWrite"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Open OTP Local"
+    },
+    "fill-otp": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Fill the OTP code for this site"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real OTP secrets, backup files or otpauth:// links into an issue.**
+        Security problems: please follow SECURITY.md instead of opening a public issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: e.g. 1.2.0 (shown in chrome://extensions)
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Chrome version and OS
+      placeholder: e.g. Chrome 142 on macOS 15
+    validations:
+      required: true

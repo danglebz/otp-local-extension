@@ -1,0 +1,20 @@
+[
+  {
+    "issuer": "Acme Staging",
+    "label": "admin@example.test",
+    "secret": "KRUGS4ZANFZSAYJAORSXG5BAONSWG4TF",
+    "sites": ["staging.example.test"]
+  },
+  {
+    "issuer": "Acme Staging",
+    "label": "manager@example.test",
+    "secret": "MFRGGZDFMZTWQ2LKNNWG23TPOBYXE43U",
+    "sites": ["staging.example.test"]
+  },
+  {
+    "issuer": "Acme Staging",
+    "label": "staff@example.test",
+    "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+    "sites": ["staging.example.test"]
+  }
+]

@@ -1,16 +1,52 @@
 {
   "name": "otp-local-extension",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
-  "type": "module",
-  "description": "Offline TOTP authenticator Chrome extension (load unpacked from ./extension)",
+  "description": "Offline TOTP (2FA) authenticator Chrome extension — secrets never leave your computer",
   "license": "MIT",
+  "author": "Danglebz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danglebz/otp-local-extension.git"
+  },
+  "bugs": "https://github.com/danglebz/otp-local-extension/issues",
+  "homepage": "https://github.com/danglebz/otp-local-extension#readme",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
-    "test": "node --test \"tests/*.test.mjs\"",
-    "icons": "python3 scripts/make-icons.py",
-    "zip": "rm -f otp-local.zip && cd extension && zip -qr ../otp-local.zip . -x '.*'"
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "pnpm build && playwright test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage && pnpm test:e2e",
+    "zip": "pnpm build && node scripts/zip.mjs",
+    "icons": "python3 scripts/make-icons.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^24.19.4",
+    "@types/qrcode": "^1.5.6",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "qrcode": "^1.5.4",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   }
 }

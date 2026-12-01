@@ -1,7 +1,13 @@
 node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
 *.zip
 .DS_Store
-# never commit real OTP secrets / backups
+
+# Never commit real OTP secrets, backups or signing keys.
 *.secrets.json
 secrets/
 otp-local-backup-*.json
+*.pem

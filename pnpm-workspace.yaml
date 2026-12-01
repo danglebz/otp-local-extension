@@ -1,0 +1,9 @@
+# pnpm settings (pnpm 10 reads these from the workspace file even for single-package repos).
+
+# Supply-chain hardening: don't install versions published less than 3 days ago,
+# which gives the registry time to catch and pull compromised releases.
+minimumReleaseAge: 4320
+
+# Install scripts are blocked by default in pnpm 10; only allow the ones we need.
+onlyBuiltDependencies:
+  - esbuild
