@@ -38,12 +38,12 @@ export default tseslint.config(
 
   // Tooling and tests run in Node.
   {
-    files: ['scripts/**/*.mjs', 'tests/**/*.ts', '*.config.{js,ts}'],
+    files: ['scripts/**/*.mjs', 'tests/**/*.ts', '*.config.{js,mjs,ts}'],
     languageOptions: { globals: { ...globals.node } },
     rules: { 'no-console': 'off' },
   },
   {
-    files: ['scripts/**/*.mjs', '*.config.js'],
+    files: ['scripts/**/*.mjs', '*.config.{js,mjs}'],
     ...tseslint.configs.disableTypeChecked,
   },
 

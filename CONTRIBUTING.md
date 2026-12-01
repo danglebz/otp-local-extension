@@ -24,7 +24,7 @@ CI runs the same steps, plus CodeQL.
 
 ## Conventions
 
-- **Commits:** [Conventional Commits](https://www.conventionalcommits.org/) — `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `ci:`.
+- **Commits:** [Conventional Commits](https://www.conventionalcommits.org/) — `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `ci:` (enforced by commitlint; they drive releases).
 - **Branches:** `feat/…`, `fix/…`, `chore/…`; open a PR against `main`.
 - **TypeScript:** strict mode, no `any`, no non-null assertions; validate anything that comes from storage, files or pages.
 - **No runtime dependencies.** Prefer platform APIs (WebCrypto, `BarcodeDetector`, `Intl`). Dev dependencies are fine.
@@ -41,12 +41,21 @@ CI runs the same steps, plus CodeQL.
 
 ## Releasing
 
-1. Update `version` in `package.json` (the manifest version is injected at build time).
-2. Add a section to `CHANGELOG.md`.
-3. Commit (`chore(release): vX.Y.Z`), then tag and push:
-   ```bash
-   git tag vX.Y.Z && git push origin main vX.Y.Z
-   ```
-4. The **Release** workflow checks the tag matches `package.json`, runs the tests and publishes a GitHub Release with `otp-local-X.Y.Z.zip`.
+Releases are fully automated by [semantic-release](https://github.com/semantic-release/semantic-release).
+Every push to `main` that passes CI is analysed, and the commit types decide the version:
+
+| Commit                                                             | Release                 |
+| ------------------------------------------------------------------ | ----------------------- |
+| `fix: …`, `perf: …`                                                | patch (`1.2.0 → 1.2.1`) |
+| `feat: …`                                                          | minor (`1.2.0 → 1.3.0`) |
+| `feat!: …` or a `BREAKING CHANGE:` footer                          | major (`1.2.0 → 2.0.0`) |
+| `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `style:`, `build:` | no release              |
+
+When a release is due, CI bumps `package.json`, prepends the notes to `CHANGELOG.md`, commits them as
+`chore(release): X.Y.Z [skip ci]`, tags `vX.Y.Z` and publishes a GitHub Release with `otp-local-X.Y.Z.zip`.
+Never edit the version or the changelog by hand, and never create release tags manually.
+
+Commit messages are checked by commitlint on every pull request. Merge with **Rebase** (or squash with a
+Conventional Commit title) so the commit types reach `main` intact.
 
 The manifest contains a public `key` that pins the extension ID for unpacked installs. Remove it from the zip before uploading to the Chrome Web Store, which assigns its own ID.
