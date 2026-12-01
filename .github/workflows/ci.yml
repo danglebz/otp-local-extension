@@ -36,7 +36,14 @@ jobs:
       - run: pnpm test:coverage
 
       - name: Install Chromium for e2e
-        run: pnpm exec playwright install --with-deps chromium
+        # apt mirrors on hosted runners occasionally time out; retry before failing the build.
+        run: |
+          for attempt in 1 2 3; do
+            pnpm exec playwright install --with-deps chromium && exit 0
+            echo "::warning::Browser install failed (attempt ${attempt}/3), retrying"
+            sleep $((attempt * 20))
+          done
+          exit 1
       - run: pnpm test:e2e
 
       - run: node scripts/zip.mjs
