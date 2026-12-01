@@ -1,5 +1,5 @@
 // semantic-release: versions, changelog and GitHub Releases from Conventional Commits.
-// Runs in CI on every push to main (see .github/workflows/ci.yml → release job).
+// Runs only when the CI workflow is started by hand on main (see .github/workflows/ci.yml → release job).
 //   feat → minor · fix / perf → patch · `!` or "BREAKING CHANGE:" → major · others → no release
 
 /** @type {import('semantic-release').GlobalConfig} */

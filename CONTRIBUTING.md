@@ -41,8 +41,10 @@ CI runs the same steps, plus CodeQL.
 
 ## Releasing
 
-Releases are fully automated by [semantic-release](https://github.com/semantic-release/semantic-release).
-Every push to `main` that passes CI is analysed, and the commit types decide the version:
+Releases are cut by [semantic-release](https://github.com/semantic-release/semantic-release), but only when you
+start one: open **Actions → CI → Run workflow**, pick `main` and run it (or `gh workflow run ci.yml --ref main`).
+Pushes to `main` only run the checks. Once the checks pass, the commits since the last tag are analysed and their
+types decide the version:
 
 | Commit                                                             | Release                 |
 | ------------------------------------------------------------------ | ----------------------- |
@@ -51,6 +53,7 @@ Every push to `main` that passes CI is analysed, and the commit types decide the
 | `feat!: …` or a `BREAKING CHANGE:` footer                          | major (`1.2.0 → 2.0.0`) |
 | `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `style:`, `build:` | no release              |
 
+If only no-release commits have landed since the last tag, the run finishes without a new version.
 When a release is due, CI bumps `package.json`, prepends the notes to `CHANGELOG.md`, commits them as
 `chore(release): X.Y.Z [skip ci]`, tags `vX.Y.Z` and publishes a GitHub Release with `otp-local-X.Y.Z.zip`.
 Never edit the version or the changelog by hand, and never create release tags manually.

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Manual release: Actions → CI → Run workflow (branch: main) runs the checks, then semantic-release.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -75,7 +77,8 @@ jobs:
   release:
     name: Release
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Releases only when run by hand on main; pushes and PRs just run the checks.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
