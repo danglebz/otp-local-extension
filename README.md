@@ -95,3 +95,7 @@ pnpm test        # or: node --test "tests/*.test.mjs"   (Node 22+)
 pnpm icons       # regenerate icons (needs Pillow)
 pnpm zip         # pack extension/ into otp-local.zip
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Danglebz
