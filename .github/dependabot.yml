@@ -16,6 +16,9 @@ updates:
       # Stay on the Node 24 LTS line (see .nvmrc).
       - dependency-name: '@types/node'
         update-types: [version-update:semver-major]
+      # semantic-release 26 requires Node 26; stay on 25 while the project targets Node 24.
+      - dependency-name: semantic-release
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
