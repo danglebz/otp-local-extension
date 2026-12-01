@@ -1,0 +1,16 @@
+{
+  "name": "otp-local-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline TOTP authenticator Chrome extension (load unpacked from ./extension)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "icons": "python3 scripts/make-icons.py",
+    "zip": "rm -f otp-local.zip && cd extension && zip -qr ../otp-local.zip . -x '.*'"
+  }
+}

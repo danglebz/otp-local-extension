@@ -1,0 +1,7 @@
+node_modules/
+*.zip
+.DS_Store
+# never commit real OTP secrets / backups
+*.secrets.json
+secrets/
+otp-local-backup-*.json
