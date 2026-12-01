@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/danglebz/otp-local-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/danglebz/otp-local-extension/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/danglebz/otp-local-extension/actions/workflows/codeql.yml/badge.svg)](https://github.com/danglebz/otp-local-extension/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/danglebz/otp-local-extension/badge)](https://scorecard.dev/viewer/?uri=github.com/danglebz/otp-local-extension)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An offline 2FA (TOTP) authenticator for Chrome — a Google Authenticator / Authy replacement that lives in your browser. Secrets never leave your computer: no server, no sync, no analytics, and no runtime dependencies (only Chrome's built-in WebCrypto).
@@ -19,7 +20,7 @@ An offline 2FA (TOTP) authenticator for Chrome — a Google Authenticator / Auth
 
 **From a release (recommended):**
 
-1. Download `otp-local-<version>.zip` from [Releases](https://github.com/danglebz/otp-local-extension/releases) and unzip it.
+1. Download `otp-local-<version>.zip` from [Releases](https://github.com/danglebz/otp-local-extension/releases), [verify it](SECURITY.md#verifying-a-release), and unzip it.
 2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the unzipped folder.
 3. Pin **OTP Local** from the puzzle-piece menu.
 

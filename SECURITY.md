@@ -12,6 +12,19 @@ Never include real OTP secrets, backup files or `otpauth://` links in a report â
 
 Only the latest release receives security fixes.
 
+## Verifying a release
+
+Every release zip is built by GitHub Actions from a tagged commit, with a signed
+[build provenance attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations)
+and a SHA-256 checksum:
+
+```bash
+gh attestation verify otp-local-X.Y.Z.zip --repo danglebz/otp-local-extension
+shasum -a 256 -c otp-local-X.Y.Z.zip.sha256
+```
+
+Only install zips that pass both checks.
+
 ## Threat model
 
 OTP Local stores TOTP secrets locally in a Chrome profile and generates codes offline.
@@ -59,7 +72,9 @@ There are no host permissions, content scripts, remote code or network requests.
 
 ## Development practices
 
-- Strict TypeScript and type-aware linting; CodeQL (`security-extended`) on every push and weekly.
+- Strict TypeScript and type-aware linting; CodeQL (`security-extended`) on every push and weekly; OpenSSF Scorecard weekly.
 - Zero runtime dependencies; dev dependencies are installed with pnpm's `minimumReleaseAge` (3 days) and only allow-listed install scripts.
-- GitHub Actions are pinned to commit SHAs and kept current by Dependabot.
+- GitHub Actions are pinned to commit SHAs with least-privilege permissions; Dependabot keeps actions and packages current.
+- Repository: Dependabot alerts and security updates, secret scanning with push protection, and private vulnerability reporting are enabled. Rulesets block force-pushes and deletion of `main`, and make release tags (`v*`) immutable.
+- Releases are cut only by CI (semantic-release from Conventional Commits, enforced by commitlint) and ship with provenance attestations and checksums.
 - The signing key that fixes the extension ID is **not** in the repository (only its public half, in `src/manifest.json`).

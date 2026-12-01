@@ -30,7 +30,10 @@ export default {
     [
       '@semantic-release/github',
       {
-        assets: [{ path: 'otp-local-*.zip', label: 'Chrome extension (zip — unzip, then Load unpacked)' }],
+        assets: [
+          { path: 'otp-local-*.zip', label: 'Chrome extension (zip — unzip, then Load unpacked)' },
+          { path: 'otp-local-*.zip.sha256', label: 'SHA-256 checksum' },
+        ],
       },
     ],
   ],
